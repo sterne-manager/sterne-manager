@@ -103,7 +103,7 @@
       var entfernt = karte.getAttribute('data-zustand') !== 'entfernt';
       karte.setAttribute('data-zustand', entfernt ? 'entfernt' : 'markiert');
       knopf.setAttribute('aria-pressed', entfernt ? 'true' : 'false');
-      knopf.textContent = entfernt ? 'Zurücksetzen' : 'Markierte entfernen';
+      knopf.textContent = entfernt ? 'Zurücksetzen' : 'Markierung aufheben';
       leseAnzahl.textContent = entfernt ? gesamt - GEMELDET : gesamt;
       lauf++;
       if (!entfernt) { leseNachher.textContent = '–'; return; }

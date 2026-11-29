@@ -478,7 +478,7 @@
   <div class="page" id="form-view">
     <div class="topbar">
       <a href="/" class="brand" aria-label="Zur sterne-manager Hauptseite">
-        <img src="Logo-Bild.jpg" alt="">
+        <img src="logo-stern-80.png" alt="" style="width:28px;height:28px;border-radius:50%">
         <span>sterne-<em>manager</em></span>
       </a>
       <div class="topbar-links">
@@ -544,6 +544,7 @@
           <p>Mit dieser Vollmacht beauftrage ich – als gesetzlicher Vertreter des oben genannten Unternehmens – <strong>Ingo Richter</strong> (handelnd unter der Marke <strong>sterne-manager</strong>, Inhaber des Einzelunternehmens Richter Consulting &amp; Services), die von mir in Textform freigegebenen Bewertungen mit den von mir bestätigten Angaben über das Beschwerdeformular von Google zu melden.</p>
           <p>Ingo Richter ist berechtigt, in meinem Namen Meldungen über das Google-Formular einzureichen sowie sämtliche Kommunikation mit Google bezüglich dieser Meldungen zu führen.</p>
           <p>Diese Vollmacht tritt mit Unterzeichnung in Kraft und kann jederzeit per E-Mail an info@sterne-manager.de schriftlich widerrufen werden.</p>
+          <p>Der Auftraggeber bestätigt, als Unternehmer im Sinne von § 14 BGB zu handeln.</p>
         </div>
       </div>
 
@@ -594,6 +595,7 @@
 
     <div class="footer">
       sterne-manager &middot; Ein Service von Richter Consulting &amp; Services &middot; Am Spitzberg 1, 01728 Bannewitz
+      <br>Sterne-Manager steht in keiner Verbindung zu Google oder deren verbundenen Unternehmen.
     </div>
   </div>
 
@@ -661,8 +663,10 @@
   </div>
 
   <!-- jsPDF + html2canvas via CDN für PDF-Generierung -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <!-- html2canvas v1.4.1 (MIT) – https://github.com/niklasvh/html2canvas -->
+  <script src="js/html2canvas.min.js" defer></script>
+  <!-- jsPDF v2.5.1 (MIT) – https://github.com/parallax/jsPDF -->
+  <script src="js/jspdf.umd.min.js" defer></script>
 
   <script>
     // ===== URL-Parameter prefilling =====
@@ -967,7 +971,8 @@
           'einzureichen sowie sämtliche Kommunikation mit Google bezüglich dieser Meldungen ' +
           'zu führen.\n\n' +
           'Diese Vollmacht tritt mit Unterzeichnung in Kraft und kann jederzeit per E-Mail an ' +
-          'info@sterne-manager.de schriftlich widerrufen werden.';
+          'info@sterne-manager.de schriftlich widerrufen werden.\n\n' +
+          'Der Auftraggeber bestätigt, als Unternehmer im Sinne von § 14 BGB zu handeln.';
         const wrapped = doc.splitTextToSize(text, 210 - M * 2);
         doc.text(wrapped, M, y);
         y += wrapped.length * 4.5 + 4;

@@ -46,7 +46,7 @@
       <div>
         <h1>Sie entscheiden. <em>Wir melden.</em></h1>
         <p class="unter">Sie entscheiden, welche Bewertungen gemeldet werden. Wir übernehmen die Meldung bei Google, mit Ihren Angaben. Über den offiziellen Beschwerdeweg von Google. <strong>Sie zahlen nur für Bewertungen, die tatsächlich entfernt werden</strong>, ab 50&nbsp;€ netto pro Bewertung.</p>
-        <p class="merksatz">Wir prüfen keine Bewertungen. Sie geben an, welche Verfasser Sie nicht als Kunden zuordnen können. Wir leiten genau diese Angabe über Googles Formular weiter.</p>
+        <p class="merksatz">Wir prüfen keine Bewertungen. Sie geben an, welche Verfasser Sie nicht als Kunden zuordnen können. Wir leiten genau diese Angabe über Googles Formular weiter, mit immer demselben Standardtext.</p>
         <form class="schnell" id="schnell" action="#anfrage">
           <label for="schnell-link">Link zu Ihrem Google-Profil</label>
           <div class="schnell-zeile">
@@ -74,7 +74,7 @@
             <div><dt>Schnitt nachher</dt><dd class="gold" id="lese-nachher" aria-live="polite">–</dd></div>
             <div><dt>Bewertungen</dt><dd id="lese-anzahl">40</dd></div>
           </dl>
-          <button class="knopf knopf-linie" type="button" id="karte-knopf" aria-pressed="false">Markierte entfernen</button>
+          <button class="knopf knopf-linie" type="button" id="karte-knopf" aria-pressed="false">Markierung aufheben</button>
         </div>
         <ul class="legende">
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5" fill="#f0c64a"/></svg>Bewertung bleibt</li>
@@ -91,7 +91,7 @@
         <p class="vorspann">Alles geht schriftlich. Sie brauchen kein Gespräch und geben kein Passwort heraus.</p>
         <ol class="ablauf">
           <li><h3>Anfrage</h3><p>Sie schicken uns den Link zu Ihrem Google-Profil. Mehr brauchen wir für den Anfang nicht.</p></li>
-          <li><h3>Übersicht</h3><p>Sie erhalten eine Übersicht Ihrer Bewertungen (Sterne, Datum, mit oder ohne Text) und ein Angebot. Welche Bewertungen Sie melden lassen, entscheiden allein Sie.</p></li>
+          <li><h3>Übersicht</h3><p>Sie erhalten eine Übersicht Ihrer Bewertungen mit Sternen, Datum und Text, ohne Vorauswahl. Sie markieren selbst, welche Verfasser Sie nicht als Kunden zuordnen können. Danach nennen wir Ihnen den Preis für genau diese Meldungen.</p></li>
           <li><h3>Ihre Bestätigung</h3><p>Sie prüfen die Liste und bestätigen, welche Verfasser Sie nicht als Kunden zuordnen können. Mit Angebot und Vollmacht beauftragen Sie uns per E-Mail. Wir übernehmen Ihre Angaben unverändert in die Meldung.</p></li>
           <li><h3>Meldung und Abrechnung</h3><p>Wir reichen die Beschwerden bei Google ein und beantworten Rückfragen. Berechnet werden nur die Bewertungen, die danach entfernt sind.</p></li>
         </ol>
@@ -101,7 +101,7 @@
     <section class="abschnitt papier">
       <div class="innen">
         <h2>Nicht jede schlechte Bewertung wird gemeldet.</h2>
-        <p class="vorspann">Wir melden nur, was Sie uns freigeben. Echte Erfahrungsberichte melden wir nicht.</p>
+        <p class="vorspann">Wir melden nur die Bewertungen, die Sie uns freigeben. Bewertungen von Personen, die Sie als Kunden kennen, geben Sie einfach nicht frei.</p>
         <div class="zwei">
           <div>
             <h3><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="#101a44"/><circle cx="10" cy="10" r="8" fill="none" stroke="#b3361f" stroke-width="2"/></svg>Typische Fälle, die Kunden uns melden lassen</h3>
@@ -136,6 +136,7 @@
           </tbody>
         </table>
         <p class="preise-fuss">Preise netto. Den genauen Preis pro Bewertung nennt Ihr Angebot, bevor Sie beauftragen. Die Rechnung erhalten Sie erst nach der Entfernung. Die endgültige Entscheidung liegt bei Google. Wir garantieren keine Löschung.</p>
+        <p class="klein">Nur für Unternehmen und Selbstständige, nicht für Verbraucher. Alle Preise netto zzgl. gesetzlicher Umsatzsteuer.</p>
       </div>
     </section>
 
@@ -188,7 +189,11 @@
           </details>
           <details>
             <summary>Warum melden Sie nicht einfach alle schlechten Bewertungen?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="#101a44" stroke-width="1.6"/></svg></summary>
-            <p>Weil Sie für jede Meldung bestätigen, dass Ihre Angaben stimmen. Echte Erfahrungsberichte tatsächlicher Kunden melden wir nicht. Außerdem wirkt ein Profil ganz ohne Kritik unglaubwürdig.</p>
+            <p>Weil Sie für jede Meldung bestätigen, dass Sie den Verfasser nicht als Kunden zuordnen können. Kritik von Kunden, die Sie kennen, gehört nicht in die Liste. Außerdem wirkt ein Profil ganz ohne Kritik unglaubwürdig.</p>
+          </details>
+          <details>
+            <summary>Kann ich das auch selbst?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="#101a44" stroke-width="1.6"/></svg></summary>
+            <p>Ja. Jede Bewertung lässt sich kostenlos in Ihrem Google-Profil melden. Wir übernehmen für Sie die Meldungen, Rückfragen und die Nachverfolgung, damit Sie sich darum nicht kümmern müssen.</p>
           </details>
           <details>
             <summary>Ist das Rechtsberatung?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="#101a44" stroke-width="1.6"/></svg></summary>
@@ -202,7 +207,7 @@
       <div class="innen anfrage">
         <div>
           <h2>Übersicht anfragen</h2>
-          <p class="vorspann">Schicken Sie uns den Link zu Ihrem Google-Profil. Sie erhalten die Übersicht und ein Angebot per E-Mail.</p>
+          <p class="vorspann">Schicken Sie uns den Link zu Ihrem Google-Profil. Sie erhalten eine Übersicht Ihrer Bewertungen und ein Angebot per E-Mail.</p>
           <p class="vorspann">Lieber direkt schreiben? <a href="mailto:info@sterne-manager.de">info@sterne-manager.de</a></p>
         </div>
         <form class="formular" action="https://api.web3forms.com/submit" method="POST">
@@ -234,6 +239,7 @@
           </div>
           <div class="voll abschluss">
             <button class="knopf" type="submit">Übersicht anfragen</button>
+            <p class="klein">Nur für Unternehmen und Selbstständige, nicht für Verbraucher. Alle Preise netto zzgl. gesetzlicher Umsatzsteuer.</p>
             <p>Ihre Angaben verwenden wir nur, um Ihre Anfrage zu bearbeiten. Der Versand läuft über den Dienst Web3Forms. Näheres in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
           </div>
         </form>
@@ -250,6 +256,7 @@
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
       </nav>
+      <p class="klein">Sterne-Manager steht in keiner Verbindung zu Google oder deren verbundenen Unternehmen.</p>
     </div>
   </footer>
 
