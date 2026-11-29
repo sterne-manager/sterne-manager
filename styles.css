@@ -54,7 +54,7 @@ a:hover { text-decoration-color: var(--gold); }
 /* Kopf */
 .kopf { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.5rem; }
 .marke { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; font-family: var(--display); font-size: 1.45rem; }
-.marke svg { width: 2rem; height: 2rem; flex: none; }
+.marke img { width: 2rem; height: 2rem; flex: none; border-radius: 50%; }
 .navi { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.2rem); font-size: 0.98rem; }
 .navi a { text-decoration: none; padding-block: 0.4rem; }
 .navi a:not(.knopf):hover { text-decoration: underline; text-decoration-color: var(--gold); }
