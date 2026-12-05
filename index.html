@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Google-Bewertungen melden lassen – Sie entscheiden, wir melden | sterne-manager</title>
-  <meta name="description" content="Sie entscheiden, welche Bewertungen gemeldet werden. Wir übernehmen die Meldung bei Google, mit Ihren Angaben. Sie zahlen nur für tatsächlich entfernte Bewertungen, ab 50 € netto.">
+  <title>Google-Bewertungen melden lassen in Dresden – Sie entscheiden, wir melden | sterne-manager</title>
+  <meta name="description" content="Für Unternehmen in Dresden und Umgebung: Sie entscheiden, welche Google-Bewertungen gemeldet werden. Wir übernehmen die Meldung bei Google, mit Ihren Angaben. Sie zahlen nur für tatsächlich entfernte Bewertungen.">
   <link rel="canonical" href="https://sterne-manager.de/">
   <meta name="theme-color" content="#101a44">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://sterne-manager.de/">
-  <meta property="og:title" content="Google-Bewertungen melden lassen – Sie entscheiden, wir melden | sterne-manager">
-  <meta property="og:description" content="Sie entscheiden, welche Bewertungen gemeldet werden. Wir übernehmen die Meldung bei Google, mit Ihren Angaben. Sie zahlen nur für tatsächlich entfernte Bewertungen.">
+  <meta property="og:title" content="Google-Bewertungen melden lassen in Dresden – Sie entscheiden, wir melden | sterne-manager">
+  <meta property="og:description" content="Für Unternehmen in Dresden und Umgebung: Sie entscheiden, welche Google-Bewertungen gemeldet werden. Wir übernehmen die Meldung bei Google, mit Ihren Angaben. Sie zahlen nur für tatsächlich entfernte Bewertungen.">
   <meta property="og:image" content="https://sterne-manager.de/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,8 +20,14 @@
   <meta name="twitter:image" content="https://sterne-manager.de/og-image.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <!-- JSON-LD: bewusst ohne Person/founder und ohne address (nur areaServed Dresden).
+       sameAs (Instagram) vorerst entfernt, solange SHOW_INSTAGRAM in script.js auf false steht.
+       Beim Wiedereinschalten hier ergänzen: "sameAs":["https://www.instagram.com/sterne.manager/"] -->
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ProfessionalService","name":"sterne-manager","url":"https://sterne-manager.de/","email":"info@sterne-manager.de","areaServed":"DE","description":"Meldung von Google-Bewertungen über den offiziellen Beschwerdeweg von Google, nach Ihren Angaben. Bezahlung nur für tatsächlich entfernte Bewertungen."}
+  {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "sterne-manager", "url": "https://sterne-manager.de/", "email": "info@sterne-manager.de", "areaServed": {"@type": "City", "name": "Dresden"}, "description": "Meldung von Google-Bewertungen über den offiziellen Beschwerdeweg von Google, nach Ihren Angaben, für Unternehmen in Dresden und Umgebung. Bezahlung nur für tatsächlich entfernte Bewertungen."}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Können Sie garantieren, dass eine Bewertung verschwindet?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Über jede Beschwerde entscheidet Google. Deshalb zahlen Sie nur für Bewertungen, die tatsächlich entfernt wurden."}}, {"@type": "Question", "name": "Brauchen Sie Zugang zu meinem Google-Konto?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Wir brauchen kein Passwort und keinen Zugriff auf Ihr Unternehmensprofil. Sie erteilen uns eine Vollmacht, mit der wir die Beschwerden in Ihrem Namen einreichen."}}, {"@type": "Question", "name": "Wie lange dauert es?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt davon ab, wie schnell Google die Beschwerden bearbeitet, und lässt sich nicht verlässlich vorhersagen. Wir melden uns, sobald ein Ergebnis vorliegt."}}, {"@type": "Question", "name": "Warum melden Sie nicht einfach alle schlechten Bewertungen?", "acceptedAnswer": {"@type": "Answer", "text": "Weil Sie für jede Meldung bestätigen, dass Sie den Verfasser nicht als Kunden zuordnen können. Kritik von Kunden, die Sie kennen, gehört nicht in die Liste. Außerdem wirkt ein Profil ganz ohne Kritik unglaubwürdig."}}, {"@type": "Question", "name": "Kann ich das auch selbst?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Jede Bewertung lässt sich kostenlos in Ihrem Google-Profil melden. Wir übernehmen für Sie die Meldungen, Rückfragen und die Nachverfolgung, damit Sie sich darum nicht kümmern müssen."}}, {"@type": "Question", "name": "Ist das Rechtsberatung?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Wir nutzen das Formular, das Google für Beschwerden bereitstellt, und geben keine Rechtsberatung. Wir prüfen nicht, ob eine Bewertung rechtswidrig ist. Dafür verweisen wir an eine Anwältin oder einen Anwalt."}}]}
   </script>
 </head>
 <body>
@@ -34,18 +40,25 @@
     </a>
     <nav class="navi" aria-label="Hauptnavigation">
       <a href="#ablauf">Ablauf</a>
-      <a href="#preis">Preis</a>
+      <a href="#beispiel">Beispiel</a>
       <a href="#rechner">Rechner</a>
       <a href="#fragen">Fragen</a>
       <a class="knopf" href="#anfrage">Anfrage</a>
     </nav>
   </header>
+  <!-- Ankerleiste nur auf schmalen Bildschirmen (Handy), siehe styles.css „.ankerleiste“ -->
+  <nav class="ankerleiste" aria-label="Abschnitte">
+    <a href="#ablauf">Ablauf</a>
+    <a href="#beispiel">Beispiel</a>
+    <a href="#rechner">Rechner</a>
+    <a href="#fragen">Fragen</a>
+  </nav>
 
   <main id="inhalt">
     <section class="innen auftakt">
       <div>
         <h1>Sie entscheiden. <em>Wir melden.</em></h1>
-        <p class="unter">Sie entscheiden, welche Bewertungen gemeldet werden. Wir übernehmen die Meldung bei Google, mit Ihren Angaben. Über den offiziellen Beschwerdeweg von Google. <strong>Sie zahlen nur für Bewertungen, die tatsächlich entfernt werden</strong>, ab 50&nbsp;€ netto pro Bewertung.</p>
+        <p class="unter">Für Unternehmen in Dresden und Umgebung: Sie entscheiden, welche Bewertungen gemeldet werden. Wir übernehmen die Meldung bei Google, mit Ihren Angaben. Über den offiziellen Beschwerdeweg von Google. <strong>Sie zahlen nur für Bewertungen, die tatsächlich entfernt werden.</strong></p>
         <p class="merksatz">Wir prüfen keine Bewertungen. Sie geben an, welche Verfasser Sie nicht als Kunden zuordnen können. Wir leiten genau diese Angabe über Googles Formular weiter, mit immer demselben Standardtext.</p>
         <form class="schnell" id="schnell" action="#anfrage">
           <label for="schnell-link">Link zu Ihrem Google-Profil</label>
@@ -57,7 +70,7 @@
         </form>
       </div>
 
-      <div class="tafel">
+      <div class="tafel" id="beispiel">
         <svg class="karte" id="karte" viewBox="0 0 600 600" data-zustand="markiert" role="img" aria-labelledby="karte-titel">
           <title id="karte-titel">Rechenbeispiel als Sternkarte: 40 Bewertungen eines erfundenen Betriebs, sechs davon von Ihnen markiert.</title>
           <circle class="netz-rand" cx="300" cy="300" r="290"/>
@@ -74,7 +87,7 @@
             <div><dt>Schnitt nachher</dt><dd class="gold" id="lese-nachher" aria-live="polite">–</dd></div>
             <div><dt>Bewertungen</dt><dd id="lese-anzahl">40</dd></div>
           </dl>
-          <button class="knopf knopf-linie" type="button" id="karte-knopf" aria-pressed="false">Markierung aufheben</button>
+          <button class="knopf knopf-linie" type="button" id="karte-knopf" aria-pressed="false">Ergebnis im Beispiel zeigen</button>
         </div>
         <ul class="legende">
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5" fill="#f0c64a"/></svg>Bewertung bleibt</li>
@@ -91,10 +104,11 @@
         <p class="vorspann">Alles geht schriftlich. Sie brauchen kein Gespräch und geben kein Passwort heraus.</p>
         <ol class="ablauf">
           <li><h3>Anfrage</h3><p>Sie schicken uns den Link zu Ihrem Google-Profil. Mehr brauchen wir für den Anfang nicht.</p></li>
-          <li><h3>Übersicht</h3><p>Sie erhalten eine Übersicht Ihrer Bewertungen mit Sternen, Datum und Text, ohne Vorauswahl. Sie markieren selbst, welche Verfasser Sie nicht als Kunden zuordnen können. Danach nennen wir Ihnen den Preis für genau diese Meldungen.</p></li>
-          <li><h3>Ihre Bestätigung</h3><p>Sie prüfen die Liste und bestätigen, welche Verfasser Sie nicht als Kunden zuordnen können. Mit Angebot und Vollmacht beauftragen Sie uns per E-Mail. Wir übernehmen Ihre Angaben unverändert in die Meldung.</p></li>
-          <li><h3>Meldung und Abrechnung</h3><p>Wir reichen die Beschwerden bei Google ein und beantworten Rückfragen. Berechnet werden nur die Bewertungen, die danach entfernt sind.</p></li>
+          <li><h3>Übersicht</h3><p>Sie erhalten eine Übersicht Ihrer Bewertungen mit Sternen, Datum und Text, ohne Vorauswahl. Sie markieren selbst, welche Verfasser Sie nicht als Kunden zuordnen können.</p></li>
+          <li><h3>Angebot</h3><p>Danach erhalten Sie ein Angebot für genau diese Meldungen.</p></li>
+          <li><h3>Vollmacht und Meldung</h3><p>Mit Angebot und Vollmacht beauftragen Sie uns per E-Mail. Wir übernehmen Ihre Angaben unverändert in die Meldung, reichen die Beschwerden bei Google ein und beantworten Rückfragen.</p></li>
         </ol>
+        <p class="hinweis">Die endgültige Entscheidung liegt bei Google. Wir garantieren keine Löschung. Nur für Unternehmen und Selbstständige, nicht für Verbraucher.</p>
       </div>
     </section>
 
@@ -124,21 +138,6 @@
       </div>
     </section>
 
-    <section class="abschnitt papier anschluss" id="preis">
-      <div class="innen">
-        <h2>Was es kostet</h2>
-        <table class="preise">
-          <tbody>
-            <tr><th scope="row">Übersicht Ihrer Bewertungen und Angebot</th><td>0 €</td></tr>
-            <tr><th scope="row">Meldung bei Google, einschließlich Rückfragen</th><td>0 €</td></tr>
-            <tr><th scope="row">Gemeldete Bewertung, die Google stehen lässt</th><td>0 €</td></tr>
-            <tr class="haupt"><th scope="row">Je tatsächlich entfernter Bewertung</th><td>ab 50 €</td></tr>
-          </tbody>
-        </table>
-        <p class="preise-fuss">Preise netto. Den genauen Preis pro Bewertung nennt Ihr Angebot, bevor Sie beauftragen. Die Rechnung erhalten Sie erst nach der Entfernung. Die endgültige Entscheidung liegt bei Google. Wir garantieren keine Löschung.</p>
-        <p class="klein">Nur für Unternehmen und Selbstständige, nicht für Verbraucher. Alle Preise netto zzgl. gesetzlicher Umsatzsteuer.</p>
-      </div>
-    </section>
 
     <section class="abschnitt" id="rechner">
       <div class="innen">
@@ -163,11 +162,10 @@
             <dl>
               <div><dt>Schnitt heute</dt><dd id="e-heute">–</dd></div>
               <div><dt>Schnitt danach</dt><dd class="gold" id="e-danach">–</dd></div>
-              <div><dt>Honorar, wenn alle entfernt werden</dt><dd id="e-honorar">–</dd></div>
             </dl>
           </div>
         </form>
-        <p class="hinweis">Näherung als einfacher Durchschnitt. Google zeigt eine Nachkommastelle und aktualisiert verzögert. Wie viele Bewertungen entfernt werden, lässt sich vorher nicht zusagen. Honorar gerechnet mit 50&nbsp;€ netto je Bewertung.</p>
+        <p class="hinweis">Näherung als einfacher Durchschnitt. Google zeigt eine Nachkommastelle und aktualisiert verzögert. Wie viele Bewertungen entfernt werden, lässt sich vorher nicht zusagen.</p>
       </div>
     </section>
 
@@ -207,7 +205,7 @@
       <div class="innen anfrage">
         <div>
           <h2>Übersicht anfragen</h2>
-          <p class="vorspann">Schicken Sie uns den Link zu Ihrem Google-Profil. Sie erhalten eine Übersicht Ihrer Bewertungen und ein Angebot per E-Mail.</p>
+          <p class="vorspann">Schicken Sie uns den Link zu Ihrem Google-Profil. Sie erhalten per E-Mail eine Übersicht Ihrer Bewertungen mit Sternen, Datum und Text, ohne Vorauswahl. Sie markieren selbst, welche Verfasser Sie nicht als Kunden zuordnen können. Danach erhalten Sie ein Angebot für genau diese Meldungen.</p>
           <p class="vorspann">Lieber direkt schreiben? <a href="mailto:info@sterne-manager.de">info@sterne-manager.de</a></p>
         </div>
         <form class="formular" action="https://api.web3forms.com/submit" method="POST">
@@ -237,9 +235,13 @@
             <label for="nachricht">Anmerkung <span>(freiwillig)</span></label>
             <textarea id="nachricht" name="Nachricht" placeholder="Zum Beispiel: welche Bewertungen Sie besonders stören"></textarea>
           </div>
+          <div class="voll bestaetigung">
+            <input id="unternehmer" name="Unternehmer (§ 14 BGB)" type="checkbox" value="bestätigt" required>
+            <label for="unternehmer">Ich bestätige, dass ich als Unternehmer im Sinne von § 14 BGB handle (nicht als Verbraucher).</label>
+          </div>
           <div class="voll abschluss">
             <button class="knopf" type="submit">Übersicht anfragen</button>
-            <p class="klein">Nur für Unternehmen und Selbstständige, nicht für Verbraucher. Alle Preise netto zzgl. gesetzlicher Umsatzsteuer.</p>
+            <p class="klein">Nur für Unternehmen und Selbstständige, nicht für Verbraucher.</p>
             <p>Ihre Angaben verwenden wir nur, um Ihre Anfrage zu bearbeiten. Der Versand läuft über den Dienst Web3Forms. Näheres in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
           </div>
         </form>
@@ -252,11 +254,11 @@
       <p>© 2026 sterne-manager</p>
       <nav aria-label="Rechtliches und Kontakt">
         <a href="mailto:info@sterne-manager.de">info@sterne-manager.de</a>
-        <a href="https://www.instagram.com/sterne.manager/" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/sterne.manager/" rel="noopener" data-instagram hidden>Instagram</a><!-- ein-/ausblenden über SHOW_INSTAGRAM in script.js -->
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
       </nav>
-      <p class="klein">Sterne-Manager steht in keiner Verbindung zu Google oder deren verbundenen Unternehmen.</p>
+      <p class="klein">sterne-manager steht in keiner Verbindung zu Google oder deren verbundenen Unternehmen.</p>
     </div>
   </footer>
 

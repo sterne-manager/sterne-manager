@@ -274,6 +274,7 @@
     }
 
     .signature-status.ok { color: var(--green); font-weight: 600; }
+    .signature-actions .btn-link { min-height: 44px; padding: 0 4px; }
 
     /* Datenschutz */
     .consent-row {
@@ -292,6 +293,10 @@
     }
 
     .consent-row label { font-weight: 400; cursor: pointer; }
+    .unternehmer-row { margin-top: 14px; font-size: 14px; }
+    .consent-row input[type="checkbox"] { width: 22px; height: 22px; flex: 0 0 22px; cursor: pointer; }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary:disabled:hover { border-color: var(--border); color: inherit; }
     .consent-row a { color: var(--blue); }
 
     /* Submit area */
@@ -463,6 +468,8 @@
       .card { padding: 16px; }
       canvas#signature-pad { height: 160px; }
       .btn { font-size: 15px; min-height: 46px; }
+      .topbar-links a { display: inline-flex; align-items: center; min-height: 44px; }
+      .submit-row .btn { width: 100%; }
     }
 
     /* Print/PDF: hide UI, show PDF template */
@@ -529,8 +536,7 @@
       <div class="card">
         <h2><span class="num">2</span> Bevollmächtigter</h2>
         <div class="principal-info">
-          <strong>Ingo Richter</strong> &middot; handelnd unter der Marke <strong>sterne-manager</strong><br>
-          Inhaber des Einzelunternehmens <strong>Richter Consulting &amp; Services</strong><br>
+          <strong>Richter Consulting &amp; Services</strong> &middot; handelnd unter der Marke <strong>sterne-manager</strong><br>
           Am Spitzberg 1, 01728 Bannewitz, Deutschland<br>
           E-Mail: <a href="mailto:info@sterne-manager.de">info@sterne-manager.de</a> &middot;
           Tel.: <a href="tel:+4915222122653">+49 152 22122653</a>
@@ -541,10 +547,13 @@
       <div class="card">
         <h2><span class="num">3</span> Erklärung</h2>
         <div class="legal-text">
-          <p>Mit dieser Vollmacht beauftrage ich – als gesetzlicher Vertreter des oben genannten Unternehmens – <strong>Ingo Richter</strong> (handelnd unter der Marke <strong>sterne-manager</strong>, Inhaber des Einzelunternehmens Richter Consulting &amp; Services), die von mir in Textform freigegebenen Bewertungen mit den von mir bestätigten Angaben über das Beschwerdeformular von Google zu melden.</p>
-          <p>Ingo Richter ist berechtigt, in meinem Namen Meldungen über das Google-Formular einzureichen sowie sämtliche Kommunikation mit Google bezüglich dieser Meldungen zu führen.</p>
+          <p>Mit dieser Vollmacht beauftrage ich – als gesetzlicher Vertreter des oben genannten Unternehmens – <strong>Richter Consulting &amp; Services</strong> (handelnd unter der Marke <strong>sterne-manager</strong>), die von mir in Textform freigegebenen Bewertungen mit den von mir bestätigten Angaben über das Beschwerdeformular von Google zu melden.</p>
+          <p>Richter Consulting &amp; Services ist berechtigt, in meinem Namen Meldungen über das Google-Formular einzureichen sowie sämtliche Kommunikation mit Google bezüglich dieser Meldungen zu führen.</p>
           <p>Diese Vollmacht tritt mit Unterzeichnung in Kraft und kann jederzeit per E-Mail an info@sterne-manager.de schriftlich widerrufen werden.</p>
-          <p>Der Auftraggeber bestätigt, als Unternehmer im Sinne von § 14 BGB zu handeln.</p>
+        </div>
+        <div class="consent-row unternehmer-row">
+          <input type="checkbox" id="unternehmer" name="unternehmer" required>
+          <label for="unternehmer">Ich bestätige, dass ich als Unternehmer im Sinne von § 14 BGB handle (nicht als Verbraucher). <span class="req">*</span></label>
         </div>
       </div>
 
@@ -595,7 +604,7 @@
 
     <div class="footer">
       sterne-manager &middot; Ein Service von Richter Consulting &amp; Services &middot; Am Spitzberg 1, 01728 Bannewitz
-      <br>Sterne-Manager steht in keiner Verbindung zu Google oder deren verbundenen Unternehmen.
+      <br>sterne-manager steht in keiner Verbindung zu Google oder deren verbundenen Unternehmen.
     </div>
   </div>
 
@@ -662,7 +671,7 @@
     </div>
   </div>
 
-  <!-- jsPDF + html2canvas via CDN für PDF-Generierung -->
+  <!-- jsPDF + html2canvas für die PDF-Erzeugung, lokal eingebunden aus js/ (kein CDN) -->
   <!-- html2canvas v1.4.1 (MIT) – https://github.com/niklasvh/html2canvas -->
   <script src="js/html2canvas.min.js" defer></script>
   <!-- jsPDF v2.5.1 (MIT) – https://github.com/parallax/jsPDF -->
@@ -703,20 +712,68 @@
 
       let drawing = false;
       let hasContent = false;
-      let lastX = 0;
-      let lastY = 0;
 
-      function resizeCanvas() {
-        // Save current image data before resize
+      // Striche werden intern gespeichert (Punkte in CSS-Pixeln des Referenz-Formats),
+      // damit die Unterschrift bei Resize/Drehen am Handy skaliert neu gezeichnet werden kann.
+      // Nur clear() (Button „Löschen / Neu zeichnen“) leert die Unterschrift.
+      let strokes = [];          // [[{x, y}, ...], ...] im Referenz-Format
+      let current = null;        // aktueller Strich
+      let ref = null;            // { w, h } Canvas-Größe beim ersten Strich
+      let size = { w: 0, h: 0 }; // aktuelle CSS-Größe des Canvas
+
+      // Abbildung Referenz-Format -> aktuelles Format (gleichmäßig skaliert, zentriert)
+      function transform() {
+        if (!ref) return { s: 1, ox: 0, oy: 0 };
+        const s = Math.min(size.w / ref.w, size.h / ref.h);
+        return { s: s, ox: (size.w - ref.w * s) / 2, oy: (size.h - ref.h * s) / 2 };
+      }
+
+      function setupContext(t) {
         const ratio = Math.max(window.devicePixelRatio || 1, 1);
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = rect.width * ratio;
-        canvas.height = rect.height * ratio;
-        ctx.scale(ratio, ratio);
-        ctx.lineWidth = 2;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineWidth = Math.max(1, 2 * t.s);
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
         ctx.strokeStyle = '#142b57';
+        ctx.fillStyle = '#142b57';
+      }
+
+      function drawStroke(points, t) {
+        if (!points.length) return;
+        const p0 = points[0];
+        if (points.length === 1) {
+          ctx.beginPath();
+          ctx.arc(t.ox + p0.x * t.s, t.oy + p0.y * t.s, ctx.lineWidth / 2, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        ctx.beginPath();
+        ctx.moveTo(t.ox + p0.x * t.s, t.oy + p0.y * t.s);
+        for (let k = 1; k < points.length; k++) {
+          ctx.lineTo(t.ox + points[k].x * t.s, t.oy + points[k].y * t.s);
+        }
+        ctx.stroke();
+      }
+
+      function redraw() {
+        const t = transform();
+        setupContext(t);
+        ctx.clearRect(0, 0, size.w, size.h);
+        strokes.forEach(function (st) { drawStroke(st, t); });
+      }
+
+      function resizeCanvas() {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const pxW = Math.round(rect.width * ratio);
+        const pxH = Math.round(rect.height * ratio);
+        size = { w: rect.width, h: rect.height };
+        if (canvas.width !== pxW || canvas.height !== pxH) {
+          canvas.width = pxW;   // leert den Canvas, daher danach neu zeichnen
+          canvas.height = pxH;
+        }
+        redraw();
       }
 
       function getPos(e) {
@@ -728,12 +785,19 @@
         };
       }
 
+      // aktuelles Format -> Referenz-Format
+      function toRef(p) {
+        const t = transform();
+        return { x: (p.x - t.ox) / t.s, y: (p.y - t.oy) / t.s };
+      }
+
       function start(e) {
         e.preventDefault();
         drawing = true;
-        const p = getPos(e);
-        lastX = p.x;
-        lastY = p.y;
+        if (!ref) ref = { w: size.w, h: size.h };
+        current = [toRef(getPos(e))];
+        strokes.push(current);
+        drawStroke(current, transform());
         if (!hasContent) {
           hint.style.display = 'none';
           hasContent = true;
@@ -743,18 +807,20 @@
       function move(e) {
         if (!drawing) return;
         e.preventDefault();
-        const p = getPos(e);
+        const t = transform();
+        const prev = current[current.length - 1];
+        const p = toRef(getPos(e));
+        current.push(p);
         ctx.beginPath();
-        ctx.moveTo(lastX, lastY);
-        ctx.lineTo(p.x, p.y);
+        ctx.moveTo(t.ox + prev.x * t.s, t.oy + prev.y * t.s);
+        ctx.lineTo(t.ox + p.x * t.s, t.oy + p.y * t.s);
         ctx.stroke();
-        lastX = p.x;
-        lastY = p.y;
       }
 
       function end(e) {
         if (!drawing) return;
         drawing = false;
+        current = null;
         updateStatus();
       }
 
@@ -772,7 +838,11 @@
       }
 
       function clear() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        strokes = [];
+        current = null;
+        ref = null;
+        drawing = false;
+        redraw();
         hasContent = false;
         hint.style.display = '';
         wrap.classList.remove('has-content', 'error');
@@ -794,6 +864,8 @@
         return tmp.toDataURL('image/png');
       }
 
+      function aspect() { return canvas.width && canvas.height ? canvas.width / canvas.height : 3; }
+
       // Mouse
       canvas.addEventListener('mousedown', start);
       canvas.addEventListener('mousemove', move);
@@ -803,29 +875,26 @@
       canvas.addEventListener('touchstart', start, { passive: false });
       canvas.addEventListener('touchmove', move, { passive: false });
       window.addEventListener('touchend', end);
+      window.addEventListener('touchcancel', end);
 
       // Buttons
       clearBtn.addEventListener('click', clear);
 
-      // Resize
-      window.addEventListener('resize', function () {
-        // Vor Resize: Bilddaten merken und neu zeichnen wäre ideal,
-        // einfacher: bei Resize Hinweis anzeigen, dass neu gezeichnet werden muss
-        if (hasContent) {
-          // Behält Bild bei Resize (bei dieser Demo-Implementierung verloren)
-          resizeCanvas();
-          clear();
-        } else {
-          resizeCanvas();
-        }
-      });
+      // Resize / Drehen: nie leeren, sondern skaliert neu zeichnen
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(function () { resizeCanvas(); }).observe(canvas);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('orientationchange', function () { setTimeout(resizeCanvas, 250); });
 
       resizeCanvas();
 
       return {
         isEmpty: isEmpty,
         clear: clear,
-        toDataURL: toDataURL
+        toDataURL: toDataURL,
+        aspect: aspect,
+        _strokeCount: function () { return strokes.length; }
       };
     })();
 
@@ -862,7 +931,8 @@
           google_eintrag: form.google_eintrag.value.trim(),
           email: form.email.value.trim(),
           telefon: form.telefon.value.trim(),
-          datenschutz: form.datenschutz.checked
+          datenschutz: form.datenschutz.checked,
+          unternehmer: form.unternehmer.checked
         };
       }
 
@@ -873,6 +943,7 @@
         if (!data.google_eintrag) return 'Bitte geben Sie den Link zu Ihrem Google-Eintrag ein.';
         if (!/^https?:\/\//i.test(data.google_eintrag)) return 'Der Google-Link muss mit http:// oder https:// beginnen.';
         if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+        if (!data.unternehmer) return 'Bitte bestätigen Sie, dass Sie als Unternehmer im Sinne von § 14 BGB handeln.';
         if (!data.datenschutz) return 'Bitte stimmen Sie der Datenschutzerklärung zu.';
         if (SignaturePad.isEmpty()) {
           sigWrap.classList.add('error');
@@ -944,7 +1015,6 @@
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(10);
-        row('Name:', 'Ingo Richter');
         row('Firma:', 'Richter Consulting & Services');
         row('Marke:', 'sterne-manager');
         row('Anschrift:', 'Am Spitzberg 1, 01728 Bannewitz, Deutschland');
@@ -963,19 +1033,28 @@
         doc.setFontSize(10);
         const text =
           'Mit dieser Vollmacht beauftrage ich – als gesetzlicher Vertreter des oben genannten ' +
-          'Unternehmens – Ingo Richter (handelnd unter der Marke sterne-manager, Inhaber des ' +
-          'Einzelunternehmens Richter Consulting & Services), die von mir in Textform ' +
+          'Unternehmens – Richter Consulting & Services (handelnd unter der Marke sterne-manager), ' +
+          'die von mir in Textform ' +
           'freigegebenen Bewertungen mit den von mir bestätigten Angaben über das ' +
           'Beschwerdeformular von Google zu melden.\n\n' +
-          'Ingo Richter ist berechtigt, in meinem Namen Meldungen über das Google-Formular ' +
+          'Richter Consulting & Services ist berechtigt, in meinem Namen Meldungen über das Google-Formular ' +
           'einzureichen sowie sämtliche Kommunikation mit Google bezüglich dieser Meldungen ' +
           'zu führen.\n\n' +
           'Diese Vollmacht tritt mit Unterzeichnung in Kraft und kann jederzeit per E-Mail an ' +
-          'info@sterne-manager.de schriftlich widerrufen werden.\n\n' +
-          'Der Auftraggeber bestätigt, als Unternehmer im Sinne von § 14 BGB zu handeln.';
+          'info@sterne-manager.de schriftlich widerrufen werden.';
         const wrapped = doc.splitTextToSize(text, 210 - M * 2);
         doc.text(wrapped, M, y);
         y += wrapped.length * 4.5 + 4;
+
+        // Unternehmer-Bestätigung (Pflicht-Checkbox, nur bei Haken erzeugbar)
+        doc.setFont('helvetica', 'bold');
+        doc.text('[X]', M, y);
+        doc.setFont('helvetica', 'normal');
+        const bestaetigt = doc.splitTextToSize(
+          'Ich bestätige, dass ich als Unternehmer im Sinne von § 14 BGB handle (nicht als Verbraucher). ' +
+          '(bestätigt am ' + dateStr + ')', 210 - M * 2 - 9);
+        doc.text(bestaetigt, M + 9, y);
+        y += bestaetigt.length * 4.5 + 4;
 
         // Signature
         doc.setFont('helvetica', 'bold');
@@ -986,7 +1065,11 @@
 
         if (signatureDataUrl) {
           try {
-            doc.addImage(signatureDataUrl, 'PNG', M, y, 70, 22);
+            // Seitenverhältnis der Unterschrift beibehalten (max. 70 x 22 mm)
+            const a = SignaturePad.aspect();
+            let w = 70, h = 70 / a;
+            if (h > 22) { h = 22; w = 22 * a; }
+            doc.addImage(signatureDataUrl, 'PNG', M, y + (22 - h), w, h);
           } catch (e) { /* ignore */ }
         }
         y += 24;
@@ -1038,6 +1121,7 @@
           payload.append('Google-Eintrag', data.google_eintrag);
           payload.append('E-Mail', data.email);
           payload.append('Telefon', data.telefon);
+          payload.append('Unternehmer (§ 14 BGB)', data.unternehmer ? 'bestätigt' : 'nein');
           payload.append('Datenschutz-Zustimmung', data.datenschutz ? 'ja' : 'nein');
           payload.append('Unterschriftsdatum', new Date().toISOString());
           payload.append('Unterschrift_Bilddaten', signatureDataUrl);
@@ -1067,6 +1151,7 @@
       }
 
       function downloadPdfNow() {
+        if (!form.unternehmer.checked) { showError('Bitte bestätigen Sie, dass Sie als Unternehmer im Sinne von § 14 BGB handeln.'); return; }
         const data = getFormData();
         const err = validate(data);
         if (err) { showError(err); return; }
@@ -1083,6 +1168,15 @@
 
       form.addEventListener('submit', submitForm);
       downloadBtn.addEventListener('click', downloadPdfNow);
+
+      // PDF erst erzeugbar, wenn die Unternehmer-Bestätigung angehakt ist
+      function syncPdfButton() {
+        const ok = form.unternehmer.checked;
+        downloadBtn.disabled = !ok;
+        downloadBtn.title = ok ? '' : 'Bitte zuerst die Unternehmer-Bestätigung anhaken';
+      }
+      form.unternehmer.addEventListener('change', syncPdfButton);
+      syncPdfButton();
       downloadAfterBtn.addEventListener('click', downloadAfterSubmit);
 
       // Auto-clear error wenn der User wieder tippt

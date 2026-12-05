@@ -1,5 +1,13 @@
 (function () {
   'use strict';
+
+  /* ---------- Schalter: Instagram ----------
+     Zentraler Schalter für alle Instagram-Links/-Icons (Elemente mit dem Attribut data-instagram).
+     false = ausgeblendet, true = sichtbar. Nur diese eine Zeile ändern.
+     Hinweis: Das Sternlogo im Kopf ist das Markenlogo und kein Instagram-Link, es bleibt immer sichtbar.
+     Beim Einschalten auch "sameAs" im JSON-LD von index.html wieder ergänzen (siehe Kommentar dort). */
+  var SHOW_INSTAGRAM = false;
+  document.querySelectorAll('[data-instagram]').forEach(function (e) { e.hidden = !SHOW_INSTAGRAM; });
   var NS = 'http://www.w3.org/2000/svg';
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -103,7 +111,7 @@
       var entfernt = karte.getAttribute('data-zustand') !== 'entfernt';
       karte.setAttribute('data-zustand', entfernt ? 'entfernt' : 'markiert');
       knopf.setAttribute('aria-pressed', entfernt ? 'true' : 'false');
-      knopf.textContent = entfernt ? 'Zurücksetzen' : 'Markierung aufheben';
+      knopf.textContent = entfernt ? 'Zurücksetzen' : 'Ergebnis im Beispiel zeigen';
       leseAnzahl.textContent = entfernt ? gesamt - GEMELDET : gesamt;
       lauf++;
       if (!entfernt) { leseNachher.textContent = '–'; return; }
@@ -115,10 +123,8 @@
   /* ---------- Rechner ---------- */
   var form = document.getElementById('rechner-form');
   if (form) {
-    var PREIS = 50;
     var heute = document.getElementById('e-heute');
     var spaeter = document.getElementById('e-danach');
-    var honorar = document.getElementById('e-honorar');
     var lies = function (feld) {
       var n = parseInt(feld.value, 10);
       return isNaN(n) || n < 0 ? 0 : n;
@@ -141,12 +147,10 @@
       if (a === null) {
         heute.innerHTML = '<span class="leer">Bitte Ihre Bewertungen eintragen</span>';
         spaeter.textContent = '–';
-        honorar.textContent = '–';
         return;
       }
       heute.innerHTML = de(a, 1) + '<small>genau ' + de(a, 2) + ' bei ' + anzahl + ' Bewertungen</small>';
       spaeter.innerHTML = b === null ? '–' : de(b, 1) + '<small>genau ' + de(b, 2) + ' bei ' + (anzahl - weg) + ' Bewertungen</small>';
-      honorar.innerHTML = (weg * PREIS).toLocaleString('de-DE') + ' €<small>' + weg + ' × ' + PREIS + ' € netto</small>';
     };
     form.addEventListener('input', rechne);
     form.querySelectorAll('input').forEach(function (f) {
